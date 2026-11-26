@@ -558,7 +558,7 @@ Cada cliente solo podrá consultar y gestionar las solicitudes de las que sea ti
 
 ### 5.1. Diagramas de clases UML
 
-<img width="808" height="874" alt="Modelado_UML_Eatsii drawio (3)" src="https://github.com/user-attachments/assets/c5a2cc50-c86f-4287-a72b-08c6c692705e" />
+<img width="808" height="895" alt="Modelado_UML_Eatsii drawio (5)" src="https://github.com/user-attachments/assets/25663e81-2e8a-4eb5-9e88-adc47fb8a526" />
 
 ### 5.2. Escenarios de prueba
 
