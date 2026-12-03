@@ -8,8 +8,7 @@ CREATE FUNCTION precioMenu(p_menuId INT)
 RETURNS DECIMAL(10, 2)
 BEGIN
     DECLARE v_precio DECIMAL(10, 2);
-
-    SELECT SUM(p.precio) INTO v_precio
+    SELECT COALESCE(SUM(p.precio), 0) INTO v_precio
     FROM MenusPlatos mp
     JOIN Platos p ON p.platoId = mp.platoId
     WHERE mp.menuId = p_menuId;
