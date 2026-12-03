@@ -706,6 +706,135 @@ El presupuesto de la reserva es (500 + 40 × 80) x 1.2 = **4.400 €**. Si carme
 
 - Relaciones obtenidas al aplicar la transformación del modelo conceptual.
 
+**Usuarios**(usuarioId, nombre, apellidos, correo, contraseña, esCliente)
+
+PK(usuarioId)
+
+AK(correo)
+
+
+
+
+**Localidades**(localidadId, nombre, ubicación, aforo, descripción, precioAlquiler, observaciones)
+
+PK(localidadId)
+
+AK(nombre,ubicación)
+
+
+
+
+**Reservas**(reservaId, fechaHoraInicio, fechaHoraFinal, comensales, presupuesto, tipoEvento, estado, usuarioId,supervisor, localidadId)
+
+PK(reservaId)
+
+FK(usuarioId)/Usuarios
+
+FK(supervisor)/Usuarios
+
+FK(localidadId)/Localidades
+
+
+
+
+**Menus**(menuId, descripcion, tipoEvento)
+
+PK(menuId)
+
+
+
+
+**Platos**(platoId, nombre, precio)
+
+PK(platoId)
+
+AK(nombre)
+
+
+
+
+**Ingredientes**(ingredienteId, nombre)
+
+PK(ingredienteId)
+
+AK(nombre)
+
+
+
+
+**Alergenos**(alérgenoId, nombre)
+
+PK(alérgenoId)
+
+AK(nombre)
+
+
+
+
+**ReservasMenus**(reservaMenuId, reservaId, menuId)
+
+PK(reservaMenuId)
+
+FK(reservaId)/Reservas
+
+FK(menuId)/Menus
+
+AK(reservaId, menuId)
+
+
+
+
+**MenusPlatos**(menuPlatoId, menuId, platoId)
+
+PK(menuPlatoId)
+
+FK(menuId)/Menus
+
+FK(platoId)/Platos
+
+AK(menuId, platoId)
+
+
+
+
+**PlatosIngredientes**(platoIngredienteId, platoId, ingredienteId)
+
+PK(platoIngredienteId)
+
+FK(platoId)/Platos
+
+FK(ingredienteId)/Ingredientes
+
+AK(platoId, ingredienteId)
+
+
+
+
+**IngredientesAlérgenos**(ingredienteAlergenoId, ingredienteId, alérgenoId)
+
+PK(ingredienteAlérgenoId)
+
+FK(ingredienteId)/Ingredientes
+
+FK(alérgenoId)/Alergenos
+
+AK(ingredienteId, alérgenoId)
+
+
+
+
+**ReservasAlergenos**(reservaAlergenoId, reservaId, alergenoId)
+
+PK(reservaAlergenoId)
+
+FK(reservaId)/Reservas
+
+FK(alérgenoId)/Alergenos
+
+AK(reservaId, alérgenoId)
+
+
+
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
 - si se identificaron jerarquías en el MC.
