@@ -155,7 +155,7 @@ INSERT INTO PlatosIngredientes (platoId, ingredienteId) VALUES
 (22,27),(22,21),(22,1),
 (23,3),(23,22),(23,4),(23,31);
 
-INSERT IGNORE INTO IngredientesAlergenos (ingredienteId, alergenoId) VALUES
+INSERT INTO IngredientesAlergenos (ingredienteId, alergenoId) VALUES
 (2,1),
 (27,1),
 (32,1),
