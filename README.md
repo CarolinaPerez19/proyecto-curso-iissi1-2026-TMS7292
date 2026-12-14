@@ -699,6 +699,36 @@ El presupuesto de la reserva es (500 + 40 × 80) x 1.2 = **4.440 €**. Si carme
 | RN.07 |    |    | X | X |    |    |    |    |    | X |    |    |    |    |    |    |    |    |    |    | X |    |
 
 
+| Requisito | Usuario | Administrador | Cliente | Reserva | Localidad | Menú | Plato | Ingrediente | Alérgenos | Estado | TipoEvento | esSolicitadaPor | esRealizadaEn | seElige | contiene | incluye | seRestringen | pertenece | supervisa | {completa, disjunta} | R.N.01 | R.N.02 | R.N.03 | R.N.04 | R.N.05 | R.N.06 | R.N.07 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RI.01 | X | X | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | X |   |   |   |   |   |   |   |
+| RI.02 |   |   |   |   |   | X | X | X |   |   | X |   |   |   | X | X |   |   |   |   |   |   |   |   |   |   |   |
+| RI.03 |   |   |   |   | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | X |   |   |   |   |   |   |
+| RI.04 |   |   |   | X |   | X |   |   |   |   | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| RI.05 |   |   | X | X | X |   |   |   |   | X | X | X | X |   |   |   |   |   |   |   |   |   |   |   | X | X |   |
+| RI.06 |   |   |   | X |   |   |   |   | X |   |   |   |   |   |   |   | X |   |   |   |   | X |   |   |   |   |   |
+| RI.07 |   |   |   | X | X | X | X |   |   |   |   |   | X | X | X |   |   |   |   |   |   |   |   | X |   |   |   |
+| RI.08 |   |   |   | X | X |   |   |   |   | X |   |   | X |   |   |   |   |   |   |   | X |   |   |   |   | X |   |
+| RI.09 |   |   |   |   |   | X | X | X | X |   |   |   |   |   | X | X |   | X |   |   |   | X |   |   |   |   |   |
+| RI.10 |   | X |   | X | X |   |   |   |   | X |   |   | X |   |   |   |   |   | X |   |   |   | X |   |   |   |   |
+| RI.11 |   | X |   | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   | X |   |   |   |   |   |   |   |   |
+| RF.01 | X | X | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | X |   |   |   |   |   |   |   |
+| RF.02 |   |   | X |   | X | X |   |   |   |   | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| RF.03 |   |   | X | X |   | X | X | X | X |   |   | X |   | X | X | X | X | X |   |   |   | X |   |   |   |   |   |
+| RF.04 |   |   | X | X | X |   |   |   |   | X |   | X | X |   |   |   |   |   |   |   | X |   |   |   | X | X |   |
+| RF.05 |   |   | X | X | X |   |   |   |   | X |   | X | X |   |   |   |   |   |   |   |   |   | X |   |   |   |   |
+| RF.06 |   | X |   | X | X |   |   |   |   | X |   |   | X |   |   |   |   |   | X |   |   |   | X |   |   |   |   |
+| RF.07 |   | X |   |   | X | X | X | X | X |   | X |   |   |   | X | X |   | X |   |   |   |   |   |   |   |   |   |
+| RF.08 |   |   | X | X | X |   |   |   | X | X |   | X | X |   |   |   | X |   |   |   |   |   |   |   |   |   | X |
+| RF.09 |   | X | X | X | X | X | X |   |   |   |   |   | X | X | X |   |   |   |   |   |   |   |   | X |   |   |   |
+| RN.01 |   |   |   | X | X |   |   |   |   | X |   |   | X |   |   |   |   |   | X |   | X |   |   |   |   |   |   |
+| RN.02 |   |   |   | X |   | X | X | X | X |   |   |   |   | X | X | X | X | X |   |   |   | X |   |   |   |   |   |
+| RN.03 |   | X |   | X | X |   |   |   |   | X |   |   | X |   |   |   |   |   | X |   |   |   | X |   |   |   |   |
+| RN.04 |   |   |   | X | X | X | X |   |   |   |   |   | X | X | X |   |   |   |   |   |   |   |   | X |   |   |   |
+| RN.05 |   |   |   | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | X |   |   |
+| RN.06 |   |   |   | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | X |   |
+| RN.07 |   | X | X | X |   |   |   |   |   |   |   | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   | X |
+
 ## 7. Modelo relacional en 3FN
 
 - Relaciones obtenidas al aplicar la transformación del modelo conceptual.
