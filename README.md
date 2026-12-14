@@ -575,7 +575,7 @@ Cada cliente solo podrá consultar y gestionar las solicitudes de las que sea ti
 
 **Resultado esperado.** La solicitud se registra en estado `pendiente`. Cuando Elena la confirma, pasa a `aceptada`, porque el número de comensales (80) es igual al aforo de la localidad y no lo supera. La fecha es futura y los comensales son un entero mayor que cero, así que se cumplen R.N.05 y R.N.06.
 
-El presupuesto de la reserva es (500 + 40 × 80) x 1.2 = **4.400 €**. Si carmen reduce después los comensales a 60, el presupuesto se recalcula a (500 + 40 × 60) x 1.2 = **3.480 €**.
+El presupuesto de la reserva es (500 + 40 × 80) x 1.2 = **4.440 €**. Si carmen reduce después los comensales a 60, el presupuesto se recalcula a (500 + 40 × 60) x 1.2 = **3.480 €**.
 
 <img width="802" height="294" alt="Escenarios_Eatsii-ESC-01 drawio" src="https://github.com/user-attachments/assets/0d2560e9-8f81-48fb-bdac-fb01321f33e6" />
 
@@ -632,9 +632,9 @@ El presupuesto de la reserva es (500 + 40 × 80) x 1.2 = **4.400 €**. Si carme
 
 **Estado inicial.** Existen tres menús: menuMed, cuyo plato ensaladaMixta incluye tomate; menuMarisco, cuyo plato gambasAjillo incluye crustáceos; y menuGourmet, cuyo plato tartaQueso incluye lácteos. carmen está creando una reserva.
 
-**Acción.** Crmen marca *crustáceos* y *lácteos* como ingredientes prohibidos en su reserva y consulta los menús propuestos.
+**Acción.** Carmen marca *crustáceos* y *lácteos* como ingredientes prohibidos en su reserva y consulta los menús propuestos.
 
-**Resultado esperado.** El sistema solo propone menuMed. Los menús menuMarisco y menuGourmet quedan excluidos de las propuestas automáticas, porque cada uno contiene un plato con alguno de los ingredientes prohibidos. Si carmen marcara solo *crustáceos*, se propondrían menuMed y menuGourmet. Los menús propuestos son únicamente los que tienen sus ingredientes registrados y ninguno de ellos prohibido, ya que la falta de información nunca se considera una garantía de seguridad.
+**Resultado esperado.** El sistema solo propone menuMed. Los menús menuMarisco y menuGourmet quedan excluidos de las propuestas automáticas, porque cada uno contiene un plato con alguno de los ingredientes prohibidos. Si Carmen marcara solo *crustáceos*, se propondrían menuMed y menuGourmet. Los menús propuestos son únicamente los que tienen sus ingredientes registrados y ninguno de ellos prohibido, ya que la falta de información nunca se considera una garantía de seguridad.
 
 <img width="1082" height="336" alt="Diagrama sin título-ESC-04 drawio" src="https://github.com/user-attachments/assets/7f23b85f-5e4c-40c9-9a20-c5aaf6c61f90" />
 
