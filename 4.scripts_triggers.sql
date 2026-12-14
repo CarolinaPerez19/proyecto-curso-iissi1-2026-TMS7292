@@ -124,8 +124,13 @@ BEGIN
     DECLARE v_tipoReserva VARCHAR(20);
     DECLARE v_tipoMenu VARCHAR(20);
 
-    SELECT tipoEvento INTO v_tipoReserva FROM Reservas WHERE reservaId = NEW.reservaId;
-    SELECT tipoEvento INTO v_tipoMenu FROM Menus WHERE menuId = NEW.menuId;
+    SELECT tipoEvento INTO v_tipoReserva 
+    FROM Reservas 
+    WHERE reservaId = NEW.reservaId;
+
+    SELECT tipoEvento INTO v_tipoMenu 
+    FROM Menus 
+    WHERE menuId = NEW.menuId;
 
     IF v_tipoMenu <> v_tipoReserva THEN
         SIGNAL SQLSTATE '45000'
