@@ -1,11 +1,10 @@
-
 CREATE TABLE Usuarios (
     usuarioId INT PRIMARY KEY AUTO_INCREMENT,
     nombre VARCHAR(255) NOT NULL,
     apellidos VARCHAR(255) NOT NULL,
     correo VARCHAR(255) NOT NULL,
     contraseña VARCHAR(255) NOT NULL CHECK (CHAR_LENGTH(contraseña) > 8),
-    esCliente BOOLEAN NOT NULL DEFAULT TRUE,         
+    esCliente BOOLEAN NOT NULL DEFAULT TRUE,
     UNIQUE (correo)
 );
 
@@ -14,10 +13,11 @@ CREATE TABLE Localidades (
     localidadId INT PRIMARY KEY AUTO_INCREMENT,
     nombre VARCHAR(255) NOT NULL,
     ubicación VARCHAR(255) NOT NULL,
-    aforo INT NOT NULL CHECK (aforo > 0),        
+    aforo INT NOT NULL CHECK (aforo > 0),
     descripción TEXT,
     precioAlquiler DECIMAL(10, 2) NOT NULL CHECK (precioAlquiler >= 0),
     observaciones TEXT,
+    esExterna BOOLEAN NOT NULL DEFAULT FALSE,   -- AÑADIDO: distingue ubicaciones externas (R.N.03)
     UNIQUE (nombre, ubicación)
 );
 
@@ -26,14 +26,14 @@ CREATE TABLE Reservas (
     reservaId INT PRIMARY KEY AUTO_INCREMENT,
     fechaHoraInicio DATETIME NOT NULL,
     fechaHoraFinal DATETIME NOT NULL,
-    comensales INT NOT NULL CHECK (comensales > 0),                      
+    comensales INT NOT NULL CHECK (comensales > 0),
     presupuesto DECIMAL(10, 2) CHECK (presupuesto >= 0),
     tipoEvento ENUM('particular', 'corporativo') NOT NULL,
     estado ENUM('pendiente', 'en revisión', 'aceptada', 'rechazada') NOT NULL DEFAULT 'pendiente',
     usuarioId INT NOT NULL,
-    supervisor INT,                                   
+    supervisor INT,
     localidadId INT NOT NULL,
-    CHECK (fechaHoraFinal > fechaHoraInicio),                              
+    CHECK (fechaHoraFinal > fechaHoraInicio),
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(usuarioId)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
