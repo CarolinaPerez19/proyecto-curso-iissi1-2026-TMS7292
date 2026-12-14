@@ -840,7 +840,7 @@ Justificación:
 - Las subclases no tienen atributos propios. Clientes y administradores comparten los mismos datos (nombre, apellidos, correo y contraseña) y solo se diferencian en el rol. Así, la tabla única no tiene columnas que queden a NULL según el tipo de usuario, que es el principal inconveniente de esta estrategia.
 - Unicidad del correo y de la contraseña en un único lugar. Con una sola tabla, la restricción UNIQUE(correo) y el CHECK de longitud de la contraseña se definen una vez y se aplican a todos los usuarios. Con una tabla por subclase, habría que garantizar con triggers que un mismo correo no aparezca en Clientes y en Administradores.
 - El carácter completo y disjunto queda garantizado por construcción.Como esCliente es BOOLEAN NOT NULL, cada usuario tiene exactamente un rol: no puede tener ninguno ni los dos a la vez.
-- Simplicidad en el inicio de sesión y en las consultas. El registro e inicio de sesión (R.F.01) trabajan sobre una sola tabla, sin necesidad de JOIN ni de buscar al usuario en varias tablas para saber su rol.
+- Simplicidad en el inicio de sesión y en las consultas. El registro e inicio de sesión trabajan sobre una sola tabla, sin necesidad de JOIN ni de buscar al usuario en varias tablas para saber su rol.
 
 
 ## Referencias
