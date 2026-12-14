@@ -666,38 +666,6 @@ El presupuesto de la reserva es (500 + 40 × 80) x 1.2 = **4.440 €**. Si carme
 
 - Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos.
 
-
-
-| Requisito | Usuario | Administrador | Cliente | Reserva | Localidad | Menú | Plato | Ingrediente | Alérgenos | esSolicitadaPor | esRealizadaEn | seElige | contiene | incluye | seRestringen | pertenece | supervisa | R1 (Aforo) | R2 (Disponibilidad) | R3 (Unicidad) | R4 (Datos/Precios) | R5 (Viabilidad) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RI.01 | X | X | X |    |    |    |    |    |    |    |    |    |    |    |    |    |    |    |    | X |    |    |
-| RI.02 |    |    |    |    | X | X | X | X |    |    |    | X |    |    |    |    |    |    | X |    |    |    |
-| RI.03 |    |    |    |    |    | X |    |    |    |    |    |    |    |    |    |    |    |    | X |    |    |    |
-| RI.04 |    |    |    | X |    |    |    |    |    |    |    |    |    |    |    |    |    | X |    |    |    |    |
-| RI.05 |    |    | X | X | X |    |    |    |    | X | X |    |    |    |    |    |    |    |    |    | X |    |
-| RI.06 |    |    |    | X |    |    |    | X | X |    |    |    |    |    | X |    |    |    |    |    |    |    |
-| RI.07 |    |    |    | X |    | X |    |    |    |    |    | X |    |    |    |    |    |    |    |    | X |    |
-| RI.08 |    |    |    | X | X |    |    |    |    |    | X |    |    |    |    |    | X |    | X |    |    |    |
-| RI.09 |    |    |    | X |    | X | X | X | X |    |    | X | X |    |    | X |    |    |    |    | X |    |
-| RI.10 |    | X |    | X | X |    |    |    |    |    | X |    |    |    |    |    |    |    |    |    |    | X |
-| RI.11 |    | X |    | X | X |    |    |    |    |    |    |    |    |    |    |    | X | X |    |    |    |    |
-| RF.01 | X | X | X |    |    |    |    |    |    |    |    |    |    |    |    |    |    |    |    |    | X |    |
-| RF.02 |    |    |    | X | X | X |    |    |    |    |    |    |    |    |    |    |    |    |    | X |    |    |
-| RF.03 |    |    | X | X |    | X | X | X | X |    |    |    |    | X | X | X |    |    |    |    | X |    |
-| RF.04 |    |    | X | X | X |    |    |    |    | X | X |    |    |    |    |    | X |    | X |    |    |    |
-| RF.05 |    |    | X | X | X |    |    |    |    | X | X |    |    |    |    |    |    |    |    |    |    | X |
-| RF.06 |    | X |    | X | X |    |    |    |    |    | X |    |    |    |    |    |    |    |    |    |    | X |
-| RF.07 |    | X |    |    | X | X | X | X | X |    |    |    | X | X |    | X | X |    |    | X | X |    |
-| RF.08 |    |    | X | X |    |    |    |    | X | X |    |    |    |    | X |    |    |    |    |    |    |    |
-| RF.09 |    |    | X | X |    | X | X |    |    |    |    | X |    |    |    |    |    |    |    |    | X |    |
-| RN.01 |    |    |    | X | X |    |    |    |    |    | X |    |    |    |    |    | X |    | X |    |    |    |
-| RN.02 |    |    |    | X |    |    | X | X | X |    |    |    |    | X | X | X |    |    |    |    |    |    |
-| RN.03 |    | X |    | X | X |    |    |    |    |    | X |    |    |    |    |    |    |    |    |    |    | X |
-| RN.04 |    |    |    | X | X | X |    |    |    |    |    | X |    |    |    |    |    |    |    |    | X |    |
-| RN.05 |    |    |    | X |    |    |    |    |    |    |    |    |    |    |    |    |    |    |    |    | X |    |
-| RN.06 |    |    |    | X |    |    |    |    |    |    |    |    |    |    |    |    |    |    |    |    | X |    |
-| RN.07 |    |    | X | X |    |    |    |    |    | X |    |    |    |    |    |    |    |    |    |    | X |    |
-
 | Requisito | Usuario | Administrador | Cliente | Reserva | Localidad | Menú | Plato | Ingrediente | Alérgenos | esSolicitadaPor | esRealizadaEn | seElige | contiene | incluye | seRestringen | pertenece | supervisa | R1 (Aforo) | R2 (Disponibilidad) | R3 (Unicidad) | R4 (Datos/Precios) | R5 (Viabilidad) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | RI.01 | X | X | X |    |    |    |    |    |    |    |    |    |    |    |    |    |    |    |    | X | X |    |
@@ -863,16 +831,16 @@ AK(reservaId, alérgenoId)
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-En el modelo conceptual se identifica una única jerarquía: la clase **Usuario** como superclase, con las subclases **Cliente** y **Administrador**. Se trata de una jerarquía **completa** (todo usuario es cliente o administrador) y **disjunta** (ningún usuario puede tener los dos roles a la vez).
+En el modelo conceptual se identifica una única jerarquía: la clase Usuario como superclase, con las subclases Cliente y Administrador. Se trata de una jerarquía completa (todo usuario es cliente o administrador) y disjunta (ningún usuario puede tener los dos roles a la vez).
 
-**Estrategia elegida: una sola tabla para toda la jerarquía.** Las subclases se integran en la superclase, de esta forma se obtiene una única relación `Usuarios` con el atributo discriminante `esCliente` (`TRUE` para clientes y `FALSE` para administradores).
+En consecuencia, la estrategia elegida ha sido una sola tabla para toda la jerarquía. Las subclases se integran en la superclase, de esta forma se obtiene una única relación Usuarios con el atributo que hace la distinción esCliente o esAdministrador.
 
-**Justificación:**
+Justificación:
 
-- **Las subclases no tienen atributos propios.** Clientes y administradores comparten los mismos datos (nombre, apellidos, correo y contraseña) y solo se diferencian en el rol. Así, la tabla única no tiene columnas que queden a `NULL` según el tipo de usuario, que es el principal inconveniente de esta estrategia.
-- **Unicidad del correo y de la contraseña en un único lugar.** Con una sola tabla, la restricción `UNIQUE(correo)` y el `CHECK` de longitud de la contraseña (R.I.01) se definen una vez y se aplican a todos los usuarios. Con una tabla por subclase, habría que garantizar con triggers que un mismo correo no aparezca en Clientes y en Administradores.
-- **El carácter completo y disjunto queda garantizado por construcción.** Como `esCliente` es `BOOLEAN NOT NULL`, cada usuario tiene exactamente un rol: no puede tener ninguno ni los dos a la vez.
-- **Simplicidad en el inicio de sesión y en las consultas.** El registro e inicio de sesión (R.F.01) trabajan sobre una sola tabla, sin necesidad de `JOIN` ni de buscar al usuario en varias tablas para saber su rol.
+- Las subclases no tienen atributos propios.*Clientes y administradores comparten los mismos datos (nombre, apellidos, correo y contraseña) y solo se diferencian en el rol. Así, la tabla única no tiene columnas que queden a `NULL` según el tipo de usuario, que es el principal inconveniente de esta estrategia.
+- Unicidad del correo y de la contraseña en un único lugar. Con una sola tabla, la restricción UNIQUE(correo) y el CHECK de longitud de la contraseña se definen una vez y se aplican a todos los usuarios. Con una tabla por subclase, habría que garantizar con triggers que un mismo correo no aparezca en Clientes y en Administradores.
+- El carácter completo y disjunto queda garantizado por construcción.Como esCliente es BOOLEAN NOT NULL, cada usuario tiene exactamente un rol: no puede tener ninguno ni los dos a la vez.
+- Simplicidad en el inicio de sesión y en las consultas. El registro e inicio de sesión (R.F.01) trabajan sobre una sola tabla, sin necesidad de JOIN ni de buscar al usuario en varias tablas para saber su rol.
 
 
 ## Referencias
