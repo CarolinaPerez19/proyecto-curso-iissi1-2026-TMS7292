@@ -844,6 +844,6 @@ Justificación:
 
 
 ## Referencias
-Para realizar este proyecto hemos hecho uso de los apuntes de la asignaturas, dados en la enseñanza virtual, y el uso de la I generativaA para la corrección de errores de código, ejemplos para la población e imagen y formateo del texto del readme. 
+Para realizar este proyecto hemos hecho uso de los apuntes de la asignaturas, dados en la enseñanza virtual, y el uso de la IA generativa para la corrección de errores de código, ejemplos para la población,imagenes personalizadas con el logo y formateo del texto del readme. 
 
 
