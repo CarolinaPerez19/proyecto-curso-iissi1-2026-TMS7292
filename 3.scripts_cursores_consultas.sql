@@ -18,7 +18,7 @@ ORDER BY l.aforo DESC;
 
 -- Reservas del próximo mes
 
--- RI.08 (control de ocupación), 
+-- RI.08 (control de ocupación) 
 --	RF.08 (estado de las solicitudes)
 -- RN.07 (el administrador accede a todas las reservas)
 
