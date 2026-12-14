@@ -839,5 +839,6 @@ AK(reservaId, alérgenoId)
 
 
 ## Referencias
+Para realizar este proyecto hemos hecho uso de los apuntes de la asignaturas, dados en la enseñanza virtual, y el uso de la IA para la corrección de errores de código, ejemplos para la población e imagen. 
 
 
