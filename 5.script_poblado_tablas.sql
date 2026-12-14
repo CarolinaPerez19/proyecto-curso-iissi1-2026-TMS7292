@@ -1,4 +1,3 @@
--- Insertar datos en la tabla de Usuarios
 INSERT INTO Usuarios ( nombre, apellidos, correo, contraseña, esCliente) VALUES
 ('Carolina', 'Pérez Soria', 'carolinaperezsoria@gmail.com', '123456789', FALSE),
 ('Elena Joanna', 'Cook Gonzalez' , 'elenajoannacookgonzalez@gmail.com', '123456789', TRUE),
@@ -10,7 +9,6 @@ INSERT INTO Usuarios ( nombre, apellidos, correo, contraseña, esCliente) VALUES
 ('Carlos', 'Domínguez Vega', 'carlosdominguezvega@gmail.com', '123456789',  TRUE),
 ('Laura',  'Fernández Mora', 'laurafernandezmora@gmail.com',  '123456789',  TRUE);
 
--- Insertar datos en la tabla de Localidades
 INSERT INTO Localidades (localidadId, nombre, ubicación, aforo, descripción, precioAlquiler, observaciones) VALUES
 (1,  'Salón Jardín',          'Calle Mayor 12, Vitoria',               100, 'Salón con jardín exterior',                 1200.00, 'Disponible todo el año'),
 (2,  'Sala Ejecutiva',        'Avenida Gasteiz 45, Vitoria',            60, 'Sala para reuniones y cócteles',             800.00, NULL),
@@ -25,7 +23,6 @@ INSERT INTO Localidades (localidadId, nombre, ubicación, aforo, descripción, p
 (11, 'Palacio de Congresos',  'Avenida de los Olmos 2, Vitoria',       400, 'Auditorio y salas para eventos de empresa', 6500.00, 'Incluye proyector y wifi'),
 (12, 'Casa Rural Aldea',      'Barrio San Roque s/n, Zuia',             70, 'Casa rural con comedor y chimenea',          900.00, 'Alojamiento no incluido');
 
--- Insertar datos en la tabla de Alérgenos
 INSERT INTO Alergenos (alergenoId, nombre) VALUES
 (1,'Gluten'),
 (2,'Lactosa'),
@@ -42,7 +39,6 @@ INSERT INTO Alergenos (alergenoId, nombre) VALUES
 (13,'Moluscos'),
 (14,'Altramuces');
 
--- Insertar datos en la tabla de Ingredientes
 INSERT INTO Ingredientes (ingredienteId, nombre) VALUES
 (1,'Tomate'),
 (2,'Harina de trigo'),
@@ -77,7 +73,6 @@ INSERT INTO Ingredientes (ingredienteId, nombre) VALUES
 (31,'Azúcar'),
 (32,'Pasta');
 
--- Insertar en la tabla de Platos
 INSERT INTO Platos (platoId, nombre, precio) VALUES
 (1,'Ensalada de tomate',8.50),
 (2,'Croquetas de pollo',10.00),
@@ -103,7 +98,6 @@ INSERT INTO Platos (platoId, nombre, precio) VALUES
 (22,'Tostas de queso y tomate',8.00),
 (23,'Helado de vainilla',4.50);
 
--- Insertar en la tabla de Menus
 INSERT INTO Menus (menuId, descripcion, tipoEvento) VALUES
 (1,  'Menú celebración: entrante, plato principal y postre', 'particular'),
 (2,  'Menú familiar: platos tradicionales para compartir', 'particular'),
@@ -120,7 +114,69 @@ INSERT INTO Menus (menuId, descripcion, tipoEvento) VALUES
 (13, 'Menú fin de año de empresa: cena de celebración', 'corporativo'),
 (14, 'Menú tradicional vasco: bacalao, cochinillo y lentejas', 'particular');
 
--- Insertar en la tabla de Reservas
+INSERT INTO MenusPlatos (menuId, platoId) VALUES
+(1,1),(1,2),(1,3),(1,5),
+(2,2),(2,7),(2,6),
+(3,1),(3,3),(3,5),
+(4,2),(4,7),
+(5,8),(5,3),(5,10),(5,18),
+(6,2),(6,7),(6,17),(6,23),
+(7,1),(7,13),(7,14),(7,15),(7,22),(7,19),
+(8,8),(8,9),(8,17),(8,12),(8,23),
+(9,2),(9,4),(9,7),(9,6),(9,23),
+(10,22),(10,15),(10,20),(10,19),
+(11,9),(11,12),(11,10),(11,18),(11,19),
+(12,15),(12,16),(12,4),(12,6),
+(13,8),(13,11),(13,10),(13,19),(13,18),
+(14,12),(14,16),(14,11),(14,18);
+
+INSERT INTO PlatosIngredientes (platoId, ingredienteId) VALUES
+(1,1),(1,10),
+(2,7),(2,2),(2,3),(2,10),
+(3,6),(3,9),(3,10),
+(4,8),(4,7),(4,10),
+(5,5),(5,4),(5,2),(5,3),
+(6,4),(6,3),
+(7,4),(7,9),(7,10),
+(8,11),(8,10),
+(9,12),(9,18),(9,24),(9,1),
+(10,19),(10,9),(10,10),
+(11,20),(11,9),
+(12,29),(12,10),
+(13,26),(13,16),(13,10),
+(14,32),(14,21),(14,10),(14,5),
+(15,1),(15,25),(15,27),(15,10),(15,24),
+(16,30),(16,24),(16,15),(16,20),
+(17,28),(17,2),(17,4),
+(18,21),(18,22),(18,4),(18,31),(18,2),
+(19,23),(19,22),(19,4),
+(20,7),(20,14),(20,25),(20,17),(20,24),
+(21,7),(21,13),(21,14),
+(22,27),(22,21),(22,1),
+(23,3),(23,22),(23,4),(23,31);
+
+INSERT IGNORE INTO IngredientesAlergenos (ingredienteId, alergenoId) VALUES
+(2,1),
+(27,1),
+(32,1),
+(3,2),
+(21,2),
+(22,2),
+(23,2),
+(4,3),
+(6,5),
+(29,5),
+(5,4),
+(11,6),
+(13,7),
+(14,8),
+(15,9),
+(16,10),
+(17,11),
+(18,12),
+(12,13),
+(28,13);
+
 INSERT INTO Reservas (reservaId, fechaHoraInicio, fechaHoraFinal, comensales, presupuesto, tipoEvento, estado, usuarioId, supervisor, localidadId) VALUES
 (1,  '2026-12-20 14:00:00', '2026-12-20 20:00:00',  80,  4800.00, 'particular',  'aceptada',    (SELECT usuarioId FROM Usuarios WHERE correo='analopezgarcia@gmail.com'),           (SELECT usuarioId FROM Usuarios WHERE correo='carolinaperezsoria@gmail.com'), 1),
 (2,  '2026-12-22 20:00:00', '2026-12-22 23:30:00',  40,  3000.00, 'corporativo', 'pendiente',   (SELECT usuarioId FROM Usuarios WHERE correo='luisperezruiz@gmail.com'),            NULL, 2),
@@ -153,83 +209,90 @@ INSERT INTO Reservas (reservaId, fechaHoraInicio, fechaHoraFinal, comensales, pr
 (29, '2027-06-12 09:00:00', '2027-06-12 14:00:00',  30,  1650.00, 'corporativo', 'aceptada',    (SELECT usuarioId FROM Usuarios WHERE correo='luisperezruiz@gmail.com'),            (SELECT usuarioId FROM Usuarios WHERE correo='carolinaperezsoria@gmail.com'), 8),
 (30, '2027-06-19 21:00:00', '2027-06-20 02:00:00', 120,  9600.00, 'particular',  'en revisión', (SELECT usuarioId FROM Usuarios WHERE correo='martasanchezgil@gmail.com'),          (SELECT usuarioId FROM Usuarios WHERE correo='carolinaperezsoria@gmail.com'), 5);
 
--- Insertar en la tabla de ReservasMenus
-INSERT INTO ReservasMenus (reservaId, menuId) VALUES
-(1,1),(2,3),(3,1),(3,2),(4,4),(5,1),(6,2),
-(7,5),(8,10),(8,12),(9,11),(10,6),(11,13),(12,7),(13,10),(14,14),(15,12),
-(16,8),(17,5),(17,8),(18,9),(19,12),(20,5),(21,3),(22,14),(23,10),(23,4),
-(24,7),(25,5),(25,6),(26,11),(27,6),(28,5),(28,8),(29,12),(30,1),(30,6);
 
--- Insertar en la tabla de MenusPlatos
-INSERT INTO MenusPlatos (menuId, platoId) VALUES
-(1,1),(1,2),(1,3),(1,5),
-(2,2),(2,7),(2,6),
-(3,1),(3,3),(3,5),
-(4,2),(4,7),
-(5,8),(5,3),(5,10),(5,18),
-(6,2),(6,7),(6,17),(6,23),
-(7,1),(7,13),(7,14),(7,15),(7,22),(7,19),
-(8,8),(8,9),(8,17),(8,12),(8,23),
-(9,2),(9,4),(9,7),(9,6),(9,23),
-(10,22),(10,15),(10,20),(10,19),
-(11,9),(11,12),(11,10),(11,18),(11,19),
-(12,15),(12,16),(12,4),(12,6),
-(13,8),(13,11),(13,10),(13,19),(13,18),
-(14,12),(14,16),(14,11),(14,18);
-
--- Insertar en la tabla de PlatosIngredientes
-INSERT INTO PlatosIngredientes (platoId, ingredienteId) VALUES
-(1,1),(1,10),
-(2,7),(2,2),(2,3),(2,10),
-(3,6),(3,9),(3,10),
-(4,8),(4,7),(4,10),
-(5,5),(5,4),(5,2),(5,3),
-(6,4),(6,3),
-(7,4),(7,9),(7,10),
-(8,11),(8,10),
-(9,12),(9,18),(9,24),(9,1),
-(10,19),(10,9),(10,10),
-(11,20),(11,9),
-(12,29),(12,10),
-(13,26),(13,16),(13,10),
-(14,32),(14,21),(14,10),(14,5),
-(15,1),(15,25),(15,27),(15,10),(15,24),
-(16,30),(16,24),(16,15),(16,20),
-(17,28),(17,2),(17,4),
-(18,21),(18,22),(18,4),(18,31),(18,2),
-(19,23),(19,22),(19,4),
-(20,7),(20,14),(20,25),(20,17),(20,24),
-(21,7),(21,13),(21,14),
-(22,27),(22,21),(22,1),
-(23,3),(23,22),(23,4),(23,31);
-
--- Insertar en la tabla de IngredientesAlergenos
-INSERT IGNORE INTO IngredientesAlergenos (ingredienteId, alergenoId) VALUES
-(2,1),
-(27,1),
-(32,1),
-(3,2),
-(21,2),
-(22,2),
-(23,2),
-(4,3),
-(6,5),
-(29,5),
-(5,4),
-(11,6),
-(13,7),
-(14,8),
-(15,9),
-(16,10),
-(17,11),
-(18,12),
-(12,13),
-(28,13);
-
--- Insertar en la tabla de ReservasAlergenos
 INSERT INTO ReservasAlergenos (reservaId, alergenoId) VALUES
-(1,2),(1,4),(3,1),(4,5),(6,3),
-(7,6),(7,13),(8,1),(8,2),(8,9),(9,12),(10,7),(11,8),(11,10),(12,2),
-(14,5),(16,6),(16,13),(17,4),(18,1),(18,3),(20,2),(20,14),(21,5),
-(22,11),(23,1),(23,8),(25,4),(25,7),(27,3),(28,6),(29,9),(30,12);
+(1,11),
+(1,10),
+(3,8),
+(4,5),
+(6,14),
+(7,7),
+(7,13),
+(8,12),
+(8,13),
+(8,4),
+(9,4),
+(10,7),
+(11,8),
+(11,10),
+(12,11),
+(14,10),
+(16,8),
+(16,14),
+(17,4),
+(18,7),
+(18,9),
+(20,12),
+(20,14),
+(21,13),
+(22,11),
+(23,4),
+(23,10),
+(25,4),
+(25,7),
+(27,10),
+(28,8),
+(29,14),
+(30,12);
 
+INSERT INTO ReservasMenus (reservaId, menuId) VALUES
+(1,1),
+(2,3),
+(3,1),
+(3,2),
+(4,4),
+(5,1),
+(6,2),
+(7,5),
+(8,10),
+(8,12),
+(9,11),
+(10,6),
+(11,13),
+(12,7),
+(13,10),
+(14,14),
+(15,12),
+(16,8),
+(17,5),
+(17,8),
+(18,9),
+(19,12),
+(20,5),
+(21,3),
+(22,14),
+(23,10),
+(23,4),
+(24,7),
+(25,5),
+(25,6),
+(26,11),
+(27,6),
+(28,5),
+(28,8),
+(29,12),
+(30,1),
+(30,6);
+
+
+UPDATE Reservas SET estado = 'aceptada',
+  supervisor = (SELECT usuarioId FROM Usuarios WHERE correo = 'carolinaperezsoria@gmail.com')
+WHERE reservaId IN (1,4,7,8,9,12,14,16,20,21,22,25,28,29);
+
+UPDATE Reservas SET estado = 'en revisión',
+  supervisor = (SELECT usuarioId FROM Usuarios WHERE correo = 'carolinaperezsoria@gmail.com')
+WHERE reservaId IN (3,11,17,23,30);
+
+UPDATE Reservas SET estado = 'rechazada',
+  supervisor = (SELECT usuarioId FROM Usuarios WHERE correo = 'carolinaperezsoria@gmail.com')
+WHERE reservaId IN (5,15,26);
