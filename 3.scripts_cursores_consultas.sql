@@ -1,6 +1,7 @@
 -- Localidades libres durante el próximo mes
 
 -- RF.04 y RI.08 (consultar la disponibilidad de los espacios)
+-- Horario hábil: 0:00-3:00 y 9:00-23:59
 
 SELECT l.localidadId, l.nombre, l.ubicación, l.aforo, l.precioAlquiler
 FROM Localidades l
@@ -11,6 +12,14 @@ WHERE NOT EXISTS (
       AND r.estado = 'aceptada'
       AND r.fechaHoraInicio < DATE_ADD(NOW(), INTERVAL 1 MONTH)
       AND r.fechaHoraFinal  > NOW()
+      AND (
+            -- la reserva empieza en horario hábil
+            TIME(r.fechaHoraInicio) < '03:00:00'
+         OR TIME(r.fechaHoraInicio) >= '09:00:00'
+            -- o termina en horario hábil
+         OR TIME(r.fechaHoraFinal) > '09:00:00'
+         OR TIME(r.fechaHoraFinal) <= '03:00:00'
+      )
 )
 ORDER BY l.aforo DESC;
 
