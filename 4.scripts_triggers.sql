@@ -27,13 +27,6 @@ BEGIN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'R.N.03: el supervisor debe ser un administrador';
     END IF;
-
-    -- R.N.04: presupuesto inicial = alquiler (aún sin menús) con el 20 % de beneficio
-    SELECT precioAlquiler INTO v_alquiler
-    FROM Localidades
-    WHERE localidadId = NEW.localidadId;
-
-    SET NEW.presupuesto = v_alquiler * 1.2;
 END //
 
 
